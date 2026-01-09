@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prayer Times - Aladhan API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="app-container" x-data="{ currentPage: 'prayer', detectingLocation: false }">
+        <!-- Navigation Menu -->
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <button class="nav-item" :class="{ active: currentPage === 'prayer' }" @click="currentPage = 'prayer'" aria-label="Prayer Times" aria-current="page">
+                <span aria-hidden="true">Prayer</span>
+                <span class="sr-only">Prayer Times</span>
+            </button>
+            <button class="nav-item" :class="{ active: currentPage === 'quran' }" @click="currentPage = 'quran'" aria-label="Quran" aria-current="page">
+                <span aria-hidden="true">Quran</span>
+                <span class="sr-only">Quran Reading</span>
+            </button>
+            <button class="nav-item" :class="{ active: currentPage === 'adkar' }" @click="currentPage = 'adkar'" aria-label="Adkar" aria-current="page">
+                <span aria-hidden="true">Adkar</span>
+                <span class="sr-only">Adkar and Duas</span>
+            </button>
+        </nav>
+
+        <!-- Prayer Times Page -->
+        <main id="main-content" class="container" x-show="currentPage === 'prayer'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+            <header>
+                <h1>Prayer Times</h1>
+                <div class="current-time" id="currentTime" role="timer" aria-live="polite" aria-atomic="true"></div>
+                <div class="current-date" id="currentDate" aria-label="Current date"></div>
+            </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="city">City</label>
+                <input type="text" id="city" placeholder="Enter city name" autocomplete="address-level2" aria-required="true" aria-label="Enter city name">
+            </div>
+            <div class="input-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country name" autocomplete="country-name" aria-required="true" aria-label="Enter country name">
+            </div>
+            <div class="input-group">
+                <label for="method">Calculation Method</label>
+                <select id="method" class="select-dropdown" aria-label="Select calculation method">
+                    <option value="2" selected>Islamic Society of North America (ISNA)</option>
+                    <option value="1">Muslim World League</option>
+                    <option value="3">Egyptian General Authority of Survey</option>
+                    <option value="4">Umm Al-Qura University, Makkah</option>
+                    <option value="5">University of Islamic Sciences, Karachi</option>
+                    <option value="7">Institute of Geophysics, University of Tehran</option>
+                    <option value="8">Shia Ithna-Ashari, Leva Research Institute, Qum</option>
+                    <option value="9">Gulf Region</option>
+                    <option value="10">Kuwait</option>
+                    <option value="11">Qatar</option>
+                    <option value="12">Majlis Ugama Islam Singapura, Singapore</option>
+                    <option value="13">Union Organization Islamic de France</option>
+                    <option value="14">Diyanet İşleri Başkanlığı, Turkey</option>
+                    <option value="15">Spiritual Administration of Muslims of Russia</option>
+                </select>
+            </div>
+            <div class="button-group">
+                <button id="detectLocationBtn" class="detect-btn" @click="detectingLocation = true; detectLocation(false); detectingLocation = false" :disabled="detectingLocation" aria-label="Use my current location">
+                    <span x-show="!detectingLocation">Use My Location</span>
+                    <span x-show="detectingLocation" aria-live="polite">Detecting location...</span>
+                </button>
+                <button id="fetchBtn" class="fetch-btn" aria-label="Get prayer times for entered location">Get Prayer Times</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading prayer times...</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+
+        <div class="results" id="results" style="display: none;">
+            <div class="date-navigation" role="group" aria-label="Date navigation">
+                <button class="nav-btn" id="prevDayBtn" aria-label="Previous day" title="Previous day">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                    <span class="sr-only">Previous day</span>
+                </button>
+                <div class="date-info">
+                    <h2 id="gregorianDate" aria-label="Gregorian date"></h2>
+                    <h3 id="hijriDate" aria-label="Hijri date"></h3>
+                </div>
+                <button class="nav-btn" id="nextDayBtn" aria-label="Next day" title="Next day">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                    <span class="sr-only">Next day</span>
+                </button>
+            </div>
+            <div class="location-info">
+                <p id="location"></p>
+            </div>
+            <div class="prayer-times-grid" id="prayerTimes" role="list" aria-label="Prayer times"></div>
+        </div>
+        </main>
+
+        <!-- Quran Page -->
+        <main class="container quran-container" x-show="currentPage === 'quran'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+            <header>
+                <h1>Al-Quran</h1>
+            </header>
+            <div class="quran-content">
+                <div class="quran-controls">
+                    <div class="input-group">
+                        <label for="surahSelect">Surah (Chapter)</label>
+                        <select id="surahSelect" class="select-dropdown">
+                            <option value="">Select a Surah...</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="verseRange">Verses</label>
+                        <input type="text" id="verseRange" placeholder="e.g., 1-10 or 1" disabled>
+                    </div>
+                    <button id="loadQuranBtn" class="fetch-btn">Load Verses</button>
+                </div>
+                <div class="loading" id="quranLoading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading verses...</p>
+                </div>
+                <div class="error" id="quranError" style="display: none;"></div>
+                <div class="quran-verses" id="quranVerses" role="article" aria-label="Quran verses"></div>
+            </div>
+        </main>
+
+        <!-- Adkar Page -->
+        <main class="container adkar-container" x-show="currentPage === 'adkar'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+            <header>
+                <h1>Adkar & Duas</h1>
+            </header>
+            <div class="adkar-content">
+                <div class="adkar-categories" role="tablist" aria-label="Adkar categories">
+                    <button class="adkar-category-btn active" data-category="morning" role="tab" aria-selected="true" aria-controls="adkarList">Morning</button>
+                    <button class="adkar-category-btn" data-category="evening" role="tab" aria-selected="false" aria-controls="adkarList">Evening</button>
+                    <button class="adkar-category-btn" data-category="prayer" role="tab" aria-selected="false" aria-controls="adkarList">After Prayer</button>
+                    <button class="adkar-category-btn" data-category="sleep" role="tab" aria-selected="false" aria-controls="adkarList">Before Sleep</button>
+                    <button class="adkar-category-btn" data-category="general" role="tab" aria-selected="false" aria-controls="adkarList">General</button>
+                </div>
+                <div class="adkar-list" id="adkarList" role="tabpanel" aria-live="polite"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="quran.js"></script>
+    <script src="adkar.js"></script>
+</body>
+</html>
+
