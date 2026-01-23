@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <!-- Settings Header -->
+  <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-300">Location & Times</p>
+        <p class="mt-1 text-xs text-slate-400">Personalize your prayer experience</p>
+      </div>
+      <button class="rounded-full bg-slate-800 px-4 py-2 text-xs text-slate-200 hover:bg-slate-700" @click="tab = 'home'">Done</button>
+    </div>
+
+    <!-- Location Settings -->
+    <div class="space-y-4">
+      <div class="grid gap-2">
+        <label class="text-[10px] uppercase tracking-widest text-slate-400 ml-1">Location Selection</label>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500/50 outline-none" placeholder="City (e.g. London)" x-model="city" />
+          <input type="text" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500/50 outline-none" placeholder="Country" x-model="country" />
+        </div>
+        <button class="w-full rounded-2xl bg-emerald-500/10 border border-emerald-500/30 py-3 text-sm font-semibold text-emerald-100 hover:bg-emerald-500/20 transition flex items-center justify-center gap-2" @click="getLocation()">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Detect My Location
+        </button>
+      </div>
+
+      <!-- Date & Method -->
+      <div class="grid sm:grid-cols-2 gap-4 pt-2">
+        <div class="grid gap-2">
+          <label class="text-[10px] uppercase tracking-widest text-slate-400 ml-1">Prayer Calculation Method</label>
+          <select class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-emerald-500/50 outline-none appearance-none" x-model="method" @change="fetchPrayerTimes()">
+            <option value="2">ISNA (North America)</option>
+            <option value="3">MWL (Muslim World League)</option>
+            <option value="4">Umm al-Qura (Makkah)</option>
+            <option value="5">Egyptian General Authority</option>
+            <option value="8">Gulf Region</option>
+            <option value="12">Kuwait</option>
+          </select>
+        </div>
+        <div class="grid gap-2">
+          <label class="text-[10px] uppercase tracking-widest text-slate-400 ml-1">Specific Date</label>
+          <input type="date" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-emerald-500/50 outline-none color-scheme-dark" x-model="selectedDate" @change="fetchPrayerTimes()" />
+        </div>
+      </div>
+
+      <div class="pt-4 flex gap-3">
+        <button class="flex-1 rounded-2xl bg-slate-800 py-3 text-sm font-semibold text-white hover:bg-slate-700 transition" @click="fetchPrayerTimes()">Save & Refresh</button>
+      </div>
+
+      <p class="text-[11px] text-amber-200 bg-amber-200/5 border border-amber-200/10 p-3 rounded-xl" x-show="errorMessage" x-text="errorMessage"></p>
+    </div>
+  </div>
+
+  <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6 text-center opacity-60">
+    <p class="text-[10px] uppercase tracking-widest text-slate-500">TimeForPrayer v1.0</p>
+  </div>
+</div>
