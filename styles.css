@@ -25,6 +25,26 @@
     --focus-shadow: 0 0 0 3px rgba(25, 118, 210, 0.3);
 }
 
+/* Dark Mode Variables */
+.dark-mode,
+body.dark-mode,
+html.dark-mode {
+    --background: #0f1419;
+    --card-bg: #1a1f2e;
+    --text-primary: #e8eaed;
+    --text-secondary: #bdc1c6;
+    --text-light: #9aa0a6;
+    --border: #3c4043;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --shadow-hover: rgba(0, 0, 0, 0.6);
+    --current-prayer-bg: #1a3d5c;
+    --current-prayer-border: #4fc3f7;
+    --focus-outline: #4fc3f7;
+    --focus-shadow: 0 0 0 3px rgba(79, 195, 247, 0.3);
+    --primary: #5c6bc0;
+    --primary-light: #7986cb;
+}
+
 html {
     height: 100%;
     -webkit-text-size-adjust: 100%;
@@ -70,6 +90,12 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+body.dark-mode,
+.dark-mode body {
+    background: linear-gradient(135deg, #0a0e14 0%, #1a1f2e 50%, #252b3a 100%);
 }
 
 .app-container {
@@ -90,6 +116,7 @@ body {
     flex-direction: column;
     min-height: calc(100vh - 70px);
     min-height: calc(100dvh - 70px);
+    transition: background 0.3s ease;
 }
 
 /* Navigation Menu */
@@ -108,6 +135,14 @@ body {
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
     max-width: 1000px;
     margin: 0 auto;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.dark-mode .main-nav,
+body.dark-mode .main-nav {
+    background: var(--card-bg);
+    border-top-color: var(--border);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.6);
 }
 
 .nav-item {
@@ -148,11 +183,79 @@ body {
 header {
     background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
     color: white;
-    padding: 25px 20px;
+    padding: 20px;
     text-align: center;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
+    transition: background 0.5s ease;
+}
+
+.dark-mode header,
+body.dark-mode header {
+    background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #252b3a 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+.dark-mode-toggle {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.6em;
+    color: white;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+.dark-mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.dark-mode-toggle:active {
+    transform: scale(0.95);
+}
+
+.dark-mode-toggle:focus {
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+.next-prayer-info {
+    font-size: 0.9em;
+    margin: 15px 0 10px 0;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.dark-mode .next-prayer-info,
+body.dark-mode .next-prayer-info {
+    background: rgba(26, 61, 92, 0.3);
+    border: 1px solid rgba(79, 195, 247, 0.2);
+}
+
+.next-prayer-label {
+    opacity: 0.9;
+    font-weight: 500;
 }
 
 header::before {
@@ -172,24 +275,80 @@ header::before {
 }
 
 header h1 {
-    font-size: 2em;
-    margin-bottom: 15px;
+    font-size: 1.8em;
+    margin-bottom: 0;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     font-weight: 700;
     letter-spacing: -0.5px;
     position: relative;
     z-index: 1;
+    flex: 1;
 }
 
-.current-time {
-    font-size: 2.5em;
-    font-weight: 700;
-    margin: 10px 0;
-    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    letter-spacing: 1px;
+/* Current Prayer Display */
+.current-prayer-display {
+    text-align: center;
+    padding: 25px 20px;
     position: relative;
     z-index: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    margin: 15px 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .current-prayer-display,
+body.dark-mode .current-prayer-display {
+    background: rgba(26, 61, 92, 0.3);
+    border: 1px solid rgba(79, 195, 247, 0.2);
+}
+
+.current-prayer-label {
+    font-size: 0.75em;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.current-prayer-name {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.current-prayer-time-large {
+    font-size: 4.5em;
+    font-weight: 800;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    line-height: 1;
+    color: white;
+}
+
+.countdown-timer {
+    font-size: 1.1em;
+    opacity: 0.9;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.current-clock {
+    font-size: 1em;
+    opacity: 0.75;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .current-date {
@@ -208,6 +367,7 @@ header h1 {
     gap: 15px;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .input-group {
@@ -231,7 +391,7 @@ header h1 {
     border-radius: 12px;
     font-size: 1em;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: white;
+    background: var(--card-bg);
     color: var(--text-primary);
     font-family: inherit;
     width: 100%;
@@ -371,6 +531,7 @@ header h1 {
     flex: 1;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    transition: background 0.3s ease;
 }
 
 .date-navigation {
@@ -504,6 +665,7 @@ header h1 {
 .prayer-time-card {
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     padding: 20px 16px;
+    padding-left: 24px; /* Extra padding for side indicator */
     border-radius: 16px;
     text-align: center;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -512,6 +674,12 @@ header h1 {
     position: relative;
     overflow: visible;
     -webkit-tap-highlight-color: transparent;
+}
+
+.dark-mode .prayer-time-card,
+body.dark-mode .prayer-time-card {
+    background: linear-gradient(135deg, var(--card-bg) 0%, #1f2533 100%);
+    border-color: var(--border);
 }
 
 .prayer-time-card:focus {
@@ -524,32 +692,77 @@ header h1 {
 .prayer-time-card.current-prayer {
     background: linear-gradient(135deg, var(--current-prayer-bg) 0%, #bbdefb 100%);
     border: 3px solid var(--current-prayer-border);
-    box-shadow: 0 4px 16px rgba(25, 118, 210, 0.3);
-    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(25, 118, 210, 0.4);
+    transform: scale(1.03);
+}
+
+.dark-mode .prayer-time-card.current-prayer,
+body.dark-mode .prayer-time-card.current-prayer {
+    background: linear-gradient(135deg, var(--current-prayer-bg) 0%, #2d5a7a 100%);
+    box-shadow: 0 4px 20px rgba(79, 195, 247, 0.5);
+    border-color: var(--current-prayer-border);
 }
 
 .prayer-time-card.current-prayer .prayer-name {
     color: var(--current-prayer-border);
     font-weight: 700;
+    font-size: 1em;
 }
 
 .prayer-time-card.current-prayer .prayer-time {
     color: var(--current-prayer-border);
-    font-size: 2em;
+    font-size: 2.1em;
+    font-weight: 800;
 }
 
-.current-indicator {
+/* Next day Fajr styling */
+.prayer-time-card.next-day-fajr {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe0b2 100%);
+    border: 2px dashed #ffa726;
+    opacity: 0.95;
+}
+
+.dark-mode .prayer-time-card.next-day-fajr,
+body.dark-mode .prayer-time-card.next-day-fajr {
+    background: linear-gradient(135deg, #2d241a 0%, #3d2e1a 100%);
+    border-color: #ffa726;
+}
+
+.prayer-time-card.next-day-fajr.current-prayer {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe082 100%);
+    border: 3px solid #ffa726;
+    box-shadow: 0 4px 20px rgba(255, 167, 38, 0.4);
+}
+
+.dark-mode .prayer-time-card.next-day-fajr.current-prayer,
+body.dark-mode .prayer-time-card.next-day-fajr.current-prayer {
+    background: linear-gradient(135deg, #3d2e1a 0%, #4d3e2a 100%);
+    border-color: #ffa726;
+    box-shadow: 0 4px 20px rgba(255, 167, 38, 0.5);
+}
+
+/* Current indicator on the side */
+.current-indicator-side {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    left: -2px;
+    top: 50%;
+    transform: translateY(-50%);
     background: var(--current-prayer-border);
     color: white;
-    padding: 4px 10px;
-    border-radius: 12px;
+    padding: 8px 6px;
+    border-radius: 0 8px 8px 0;
     font-size: 0.7em;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    box-shadow: 2px 0 8px rgba(25, 118, 210, 0.3);
+    z-index: 10;
+}
+
+.dark-mode .current-indicator-side {
+    box-shadow: 2px 0 8px rgba(100, 181, 246, 0.4);
 }
 
 .prayer-time-card::before {
@@ -575,20 +788,25 @@ header h1 {
 }
 
 .prayer-name {
-    font-size: 0.8em;
+    font-size: 0.85em;
     font-weight: 600;
     color: var(--text-secondary);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 
 .prayer-time {
-    font-size: 1.8em;
+    font-size: 1.9em;
     font-weight: 700;
     color: var(--primary);
     font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+}
+
+.dark-mode .prayer-time,
+body.dark-mode .prayer-time {
+    color: var(--primary-light);
 }
 
 /* Tablet and larger screens */
@@ -608,14 +826,20 @@ header h1 {
     }
     
     header h1 {
-        font-size: 2.8em;
-        margin-bottom: 20px;
+        font-size: 2.5em;
+        margin-bottom: 0;
     }
     
-    .current-time {
-        font-size: 3.5em;
-        margin: 15px 0;
-        letter-spacing: 2px;
+    .current-prayer-name {
+        font-size: 2.2em;
+    }
+    
+    .current-prayer-time-large {
+        font-size: 5em;
+    }
+    
+    .current-clock {
+        font-size: 1.3em;
     }
     
     .current-date {
@@ -772,6 +996,8 @@ header h1 {
     flex: 1;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    background: var(--card-bg);
+    transition: background 0.3s ease;
 }
 
 .quran-controls {
@@ -781,6 +1007,7 @@ header h1 {
     margin-bottom: 25px;
     padding-bottom: 25px;
     border-bottom: 2px solid var(--border);
+    transition: border-color 0.3s ease;
 }
 
 .quran-header {
@@ -790,6 +1017,13 @@ header h1 {
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     border-radius: 16px;
     border: 2px solid var(--border);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.dark-mode .quran-header,
+body.dark-mode .quran-header {
+    background: linear-gradient(135deg, var(--card-bg) 0%, #1f2533 100%);
+    border-color: var(--border);
 }
 
 .quran-header h2 {
@@ -825,6 +1059,14 @@ header h1 {
     box-shadow: 0 2px 8px var(--shadow);
     position: relative;
     padding-left: 60px;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-mode .quran-verse,
+body.dark-mode .quran-verse {
+    background: var(--card-bg);
+    border-color: var(--border);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .verse-number {
@@ -856,6 +1098,7 @@ header h1 {
     color: var(--text-primary);
     font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', serif;
     direction: rtl;
+    transition: color 0.3s ease;
 }
 
 .verse-translation {
@@ -880,7 +1123,7 @@ header h1 {
     flex: 1;
     min-width: calc(50% - 5px);
     padding: 12px 16px;
-    background: white;
+    background: var(--card-bg);
     border: 2px solid var(--border);
     border-radius: 12px;
     font-size: 0.9em;
@@ -889,6 +1132,13 @@ header h1 {
     cursor: pointer;
     transition: all 0.3s ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+.dark-mode .adkar-category-btn,
+body.dark-mode .adkar-category-btn {
+    background: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text-primary);
 }
 
 .adkar-category-btn:focus {
@@ -903,6 +1153,12 @@ header h1 {
     border-color: var(--primary);
 }
 
+.dark-mode .adkar-category-btn.active,
+body.dark-mode .adkar-category-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
 .adkar-category-btn:active {
     transform: scale(0.98);
 }
@@ -914,12 +1170,19 @@ header h1 {
 }
 
 .adkar-item {
-    background: white;
+    background: var(--card-bg);
     padding: 20px;
     border-radius: 16px;
     border: 2px solid var(--border);
     box-shadow: 0 2px 8px var(--shadow);
     transition: all 0.3s ease;
+}
+
+.dark-mode .adkar-item,
+body.dark-mode .adkar-item {
+    background: var(--card-bg);
+    border-color: var(--border);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .adkar-item:active {
@@ -941,6 +1204,12 @@ header h1 {
     font-size: 1.1em;
     font-weight: 700;
     flex: 1;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .adkar-header h3,
+body.dark-mode .adkar-header h3 {
+    color: var(--primary-light);
 }
 
 .times-badge {
@@ -950,6 +1219,12 @@ header h1 {
     border-radius: 12px;
     font-size: 0.8em;
     font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.dark-mode .times-badge,
+body.dark-mode .times-badge {
+    background: var(--accent);
 }
 
 .adkar-arabic {
@@ -972,6 +1247,13 @@ header h1 {
     padding: 12px;
     background: var(--background);
     border-radius: 8px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dark-mode .adkar-transliteration,
+body.dark-mode .adkar-transliteration {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-secondary);
 }
 
 .adkar-translation {
@@ -987,6 +1269,58 @@ header h1 {
     color: var(--text-secondary);
     padding: 40px 20px;
     font-size: 1.1em;
+}
+
+/* Mobile improvements for Quran & Adkar */
+@media (max-width: 767px) {
+    .quran-verse {
+        padding: 16px;
+        padding-left: 50px;
+    }
+    
+    .verse-number {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8em;
+        left: 12px;
+        top: 16px;
+    }
+    
+    .verse-arabic {
+        font-size: 1.2em;
+        line-height: 1.8;
+    }
+    
+    .verse-translation {
+        font-size: 1em;
+        line-height: 1.6;
+    }
+    
+    .adkar-arabic {
+        font-size: 1.3em;
+        line-height: 2;
+    }
+    
+    .adkar-transliteration {
+        font-size: 1em;
+        padding: 10px;
+    }
+    
+    .adkar-translation {
+        font-size: 0.95em;
+    }
+    
+    .adkar-item {
+        padding: 16px;
+    }
+    
+    .quran-header {
+        padding: 16px;
+    }
+    
+    .quran-header h2 {
+        font-size: 1.5em;
+    }
 }
 
 /* Tablet and larger screens - Quran & Adkar */
@@ -1036,6 +1370,7 @@ header h1 {
     
     .adkar-category-btn {
         min-width: auto;
+        padding: 14px 18px;
     }
     
     .adkar-arabic {

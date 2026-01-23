@@ -2,14 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
     <title>Prayer Times - Aladhan API</title>
     <link rel="stylesheet" href="styles.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="app-container" x-data="{ currentPage: 'prayer', detectingLocation: false }">
+    <div class="app-container" x-data="{ 
+        currentPage: 'prayer', 
+        detectingLocation: false, 
+        darkMode: false
+    }" :class="{ 'dark-mode': darkMode }" x-init="
+        const saved = localStorage.getItem('darkMode');
+        darkMode = saved === 'true';
+        if (darkMode) {
+            document.documentElement.classList.add('dark-mode');
+            document.body.classList.add('dark-mode');
+        }
+        $watch('darkMode', value => {
+            localStorage.setItem('darkMode', value);
+            if (value) {
+                document.documentElement.classList.add('dark-mode');
+                document.body.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+                document.body.classList.remove('dark-mode');
+            }
+        })
+    ">
         <!-- Navigation Menu -->
         <nav class="main-nav" role="navigation" aria-label="Main navigation">
             <button class="nav-item" :class="{ active: currentPage === 'prayer' }" @click="currentPage = 'prayer'" aria-label="Prayer Times" aria-current="page">
@@ -29,19 +50,31 @@
         <!-- Prayer Times Page -->
         <main id="main-content" class="container" x-show="currentPage === 'prayer'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
             <header>
-                <h1>Prayer Times</h1>
-                <div class="current-time" id="currentTime" role="timer" aria-live="polite" aria-atomic="true"></div>
+                <div class="header-top">
+                    <h1>Prayer Times</h1>
+                    <button class="dark-mode-toggle" @click="darkMode = !darkMode" :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'" title="Toggle dark mode">
+                        <span x-show="!darkMode">🌙</span>
+                        <span x-show="darkMode">☀️</span>
+                    </button>
+                </div>
+                <div class="current-prayer-display" id="currentPrayerDisplay">
+                    <div class="current-prayer-label" id="currentPrayerLabel">Next Prayer</div>
+                    <div class="current-prayer-name" id="currentPrayerName">-</div>
+                    <div class="current-prayer-time-large" id="currentPrayerTimeLarge">--:--</div>
+                    <div class="countdown-timer" id="countdownTimer"></div>
+                    <div class="current-clock" id="currentTime" role="timer" aria-live="polite"></div>
+                </div>
                 <div class="current-date" id="currentDate" aria-label="Current date"></div>
             </header>
 
         <div class="controls">
             <div class="input-group">
                 <label for="city">City</label>
-                <input type="text" id="city" placeholder="Enter city name" autocomplete="address-level2" aria-required="true" aria-label="Enter city name">
+                <input type="text" id="city" placeholder="Enter city name" autocomplete="address-level2" aria-required="true" aria-label="Enter city name" value="">
             </div>
             <div class="input-group">
                 <label for="country">Country</label>
-                <input type="text" id="country" placeholder="Enter country name" autocomplete="country-name" aria-required="true" aria-label="Enter country name">
+                <input type="text" id="country" placeholder="Enter country name" autocomplete="country-name" aria-required="true" aria-label="Enter country name" value="">
             </div>
             <div class="input-group">
                 <label for="method">Calculation Method</label>
@@ -107,7 +140,13 @@
         <!-- Quran Page -->
         <main class="container quran-container" x-show="currentPage === 'quran'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
             <header>
-                <h1>Al-Quran</h1>
+                <div class="header-top">
+                    <h1>Al-Quran</h1>
+                    <button class="dark-mode-toggle" @click="darkMode = !darkMode" :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'" title="Toggle dark mode">
+                        <span x-show="!darkMode">🌙</span>
+                        <span x-show="darkMode">☀️</span>
+                    </button>
+                </div>
             </header>
             <div class="quran-content">
                 <div class="quran-controls">
@@ -135,7 +174,13 @@
         <!-- Adkar Page -->
         <main class="container adkar-container" x-show="currentPage === 'adkar'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
             <header>
-                <h1>Adkar & Duas</h1>
+                <div class="header-top">
+                    <h1>Adkar & Duas</h1>
+                    <button class="dark-mode-toggle" @click="darkMode = !darkMode" :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'" title="Toggle dark mode">
+                        <span x-show="!darkMode">🌙</span>
+                        <span x-show="darkMode">☀️</span>
+                    </button>
+                </div>
             </header>
             <div class="adkar-content">
                 <div class="adkar-categories" role="tablist" aria-label="Adkar categories">
@@ -153,6 +198,16 @@
     <script src="script.js"></script>
     <script src="quran.js"></script>
     <script src="adkar.js"></script>
+    <script>
+        // Initialize dark mode on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            if (darkMode) {
+                document.documentElement.classList.add('dark-mode');
+                document.body.classList.add('dark-mode');
+            }
+        });
+    </script>
 </body>
 </html>
 

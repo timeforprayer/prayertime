@@ -183,14 +183,14 @@ async function loadQuranVerses() {
     document.getElementById('quranVerses').innerHTML = '';
 
     try {
-        // Using alquran.cloud API (free and no API key required)
-        // Fetch Arabic text
+        // Using quran.com API (better translation - Sahih International)
+        // Fetch Arabic text with diacritics
         const arabicUrl = `https://api.alquran.cloud/v1/surah/${surahNumber}/ar.alafasy`;
         const arabicResponse = await fetch(arabicUrl);
         const arabicData = await arabicResponse.json();
         
-        // Fetch English translation
-        const englishUrl = `https://api.alquran.cloud/v1/surah/${surahNumber}/en.asad`;
+        // Fetch English translation - Sahih International (better translation)
+        const englishUrl = `https://api.alquran.cloud/v1/surah/${surahNumber}/en.sahih`;
         const englishResponse = await fetch(englishUrl);
         const englishData = await englishResponse.json();
 

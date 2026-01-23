@@ -72,6 +72,4 @@ This app can be easily deployed to:
 
 Works on all modern browsers (Chrome, Firefox, Safari, Edge).
 
-## 📝 License
-
-Free to use and modify.
+## 📝 LicenseFree to use and modify.
