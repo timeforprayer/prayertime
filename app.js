@@ -29,6 +29,10 @@ function prayerApp() {
     translationEdition: "en.sahih",
     showTranslation: true,
     isLargeText: false,
+    showSurah: false,
+    showArabic: false,
+    showTrans: false,
+    surahSearch: "",
     quranAyahs: [],
     quranLoading: false,
     quranError: "",
@@ -40,18 +44,31 @@ function prayerApp() {
       { id: "general", name: "General" },
     ],
     selectedAdkarCategory: "morning",
+    showAdkarCat: false,
+    autoDetect: true,
 
     get selectedAdkar() {
       return ADKAR_DATA[this.selectedAdkarCategory] || [];
     },
 
     async init() {
+      // Load saved settings
+      const savedAuto = localStorage.getItem('prayer_auto_detect');
+      this.autoDetect = savedAuto === null ? true : savedAuto === 'true';
+      this.city = localStorage.getItem('prayer_city') || "";
+      this.country = localStorage.getItem('prayer_country') || "";
+      this.method = localStorage.getItem('prayer_method') || "2";
+
       this.setToday();
       this.updateClock();
       setInterval(() => this.updateClock(), 1000);
       this.fetchSurahList();
       this.fetchSurah();
-      this.getLocation();
+      
+      // Only auto-detect if enabled OR if no city is saved
+      if (this.autoDetect || !this.city) {
+        this.getLocation();
+      }
     },
 
     updateClock() {
@@ -156,6 +173,12 @@ function prayerApp() {
       if (!this.city) return;
       this.errorMessage = "";
       
+      // Persist settings
+      localStorage.setItem('prayer_city', this.city);
+      localStorage.setItem('prayer_country', this.country);
+      localStorage.setItem('prayer_method', this.method);
+      localStorage.setItem('prayer_auto_detect', this.autoDetect);
+
       this.locationLabel = `${this.city}${this.country ? ', ' + this.country : ''}`;
       
       const date = Utils.formatApiDate(this.selectedDate);

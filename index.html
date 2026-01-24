@@ -338,6 +338,19 @@
             </div>
 
             <div class="space-y-6">
+              <!-- Auto-Detect Toggle -->
+              <div class="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-white">Auto-Detect Location</p>
+                  <p class="text-[10px] text-slate-500 mt-0.5">Update times automatically when you travel</p>
+                </div>
+                <button type="button" class="flex items-center gap-3" @click="autoDetect = !autoDetect; if(autoDetect) getLocation()">
+                  <div class="w-10 h-5 rounded-full border border-slate-700 relative transition" :class="autoDetect ? 'bg-emerald-500' : 'bg-slate-800'">
+                    <div class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform shadow-sm" :class="autoDetect ? 'translate-x-5' : ''"></div>
+                  </div>
+                </button>
+              </div>
+
               <div class="grid gap-3">
                 <label class="text-[10px] uppercase tracking-widest text-slate-400 font-bold ml-1">Current Location</label>
                 <div class="grid grid-cols-2 gap-3">
