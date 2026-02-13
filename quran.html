@@ -1,0 +1,132 @@
+<div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-3 sm:p-6 shadow-xl">
+  <!-- Mobile-friendly Quran controls -->
+  <div class="space-y-4">
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      <button type="button" class="w-full rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-left hover:border-slate-700 transition" @click="showSurah = true; surahSearch = ''">
+        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Surah</p>
+        <p class="mt-1 text-sm font-bold text-white" x-text="surahNumber + '. ' + (surahList.find(s => s.number === surahNumber)?.englishName || '')"></p>
+      </button>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-left hover:border-slate-700 transition" @click="showArabic = true">
+          <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Edition</p>
+          <p class="mt-1 text-xs font-bold text-white truncate" x-text="arabicEditions.find(e => e.identifier === arabicEdition)?.name || 'Select'"></p>
+        </button>
+        <button type="button" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-left hover:border-slate-700 transition" @click="showTrans = true">
+          <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Trans.</p>
+          <p class="mt-1 text-xs font-bold text-white truncate" x-text="translationEdition.split('.').pop().toUpperCase()"></p>
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 sm:col-span-2">
+        <div class="flex items-center justify-around gap-4">
+          <button type="button" class="flex items-center gap-3" @click="showTranslation = !showTranslation">
+            <div class="w-10 h-5 rounded-full border border-slate-700 relative transition" :class="showTranslation ? 'bg-emerald-500' : 'bg-slate-800'">
+              <div class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform shadow-sm" :class="showTranslation ? 'translate-x-5' : ''"></div>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Translation</span>
+          </button>
+          <button type="button" class="flex items-center gap-3" @click="isLargeText = !isLargeText">
+            <div class="w-10 h-5 rounded-full border border-slate-700 relative transition" :class="isLargeText ? 'bg-emerald-500' : 'bg-slate-800'">
+              <div class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform shadow-sm" :class="isLargeText ? 'translate-x-5' : ''"></div>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Large Text</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surah Selector Modal -->
+    <template x-if="showSurah">
+      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" @click="showSurah = false"></div>
+        <div class="relative w-full max-w-lg bg-slate-950 rounded-t-[2.5rem] sm:rounded-3xl border border-slate-800 max-h-[85vh] flex flex-col shadow-2xl">
+          <div class="p-6 border-b border-slate-800">
+            <div class="flex justify-between items-center mb-5">
+              <span class="text-lg font-bold text-white">Select Surah</span>
+              <button @click="showSurah = false" class="p-2 bg-slate-900 rounded-full text-slate-400 hover:text-white transition">✕</button>
+            </div>
+            <div class="relative group">
+              <input type="text" x-model="surahSearch" placeholder="Search surah name..." class="w-full bg-slate-900 border border-slate-800 rounded-2xl py-3.5 px-5 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 outline-none transition" />
+              <div class="absolute right-4 top-3.5 text-slate-500 group-focus-within:text-emerald-500 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-y-auto p-3 no-scrollbar">
+            <template x-for="surah in surahList.filter(s => s.englishName.toLowerCase().includes(surahSearch.toLowerCase()) || s.name.includes(surahSearch))" :key="surah.number">
+              <button class="w-full text-left p-4 rounded-2xl hover:bg-slate-900 active:bg-emerald-500/10 transition mb-2 flex items-center justify-between border border-transparent hover:border-slate-800" @click="surahNumber = surah.number; fetchSurah(); showSurah = false">
+                <div class="flex items-center gap-4">
+                  <span class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-900 text-[10px] font-bold text-slate-400" x-text="surah.number"></span>
+                  <span x-text="surah.englishName" class="text-sm font-bold text-white tracking-tight"></span>
+                </div>
+                <span x-text="surah.name" class="arabic-text text-xl text-emerald-400"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Edition Picker Modal -->
+    <template x-if="showArabic">
+      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" @click="showArabic = false"></div>
+        <div class="relative w-full max-w-md bg-slate-950 rounded-t-[2.5rem] sm:rounded-3xl border border-slate-800 p-6 shadow-2xl">
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-lg font-bold text-white">Select Arabic Edition</span>
+            <button @click="showArabic = false" class="p-2 bg-slate-900 rounded-full text-slate-400 transition hover:text-white">✕</button>
+          </div>
+          <div class="grid gap-2.5">
+            <template x-for="e in arabicEditions" :key="e.identifier">
+              <button class="w-full text-left p-4 rounded-2xl border border-slate-800 hover:bg-slate-900 active:bg-emerald-500/10 transition flex items-center justify-between group" @click="arabicEdition = e.identifier; fetchSurah(); showArabic = false">
+                <span x-text="e.name" class="text-sm font-bold text-white group-hover:text-emerald-400 transition"></span>
+                <div x-show="arabicEdition === e.identifier" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Translation Picker Modal -->
+    <template x-if="showTrans">
+      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" @click="showTrans = false"></div>
+        <div class="relative w-full max-w-md bg-slate-950 rounded-t-[2.5rem] sm:rounded-3xl border border-slate-800 p-6 shadow-2xl">
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-lg font-bold text-white">Select Translation</span>
+            <button @click="showTrans = false" class="p-2 bg-slate-900 rounded-full text-slate-400 transition hover:text-white">✕</button>
+          </div>
+          <div class="grid gap-2.5">
+            <template x-for="t in [{id:'en.sahih', name:'Sahih International'}, {id:'en.yusufali', name:'Yusuf Ali'}, {id:'en.pickthall', name:'Pickthall'}]" :key="t.id">
+              <button class="w-full text-left p-4 rounded-2xl border border-slate-800 hover:bg-slate-900 active:bg-emerald-500/10 transition flex items-center justify-between group" @click="translationEdition = t.id; fetchSurah(); showTrans = false">
+                <span x-text="t.name" class="text-sm font-bold text-white group-hover:text-emerald-400 transition"></span>
+                <div x-show="translationEdition === t.id" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- Ayahs List -->
+  <div class="mt-8 space-y-5">
+    <template x-if="quranLoading">
+      <div class="flex flex-col items-center justify-center py-20 gap-4">
+        <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Opening Quran...</p>
+      </div>
+    </template>
+    <template x-for="ayah in quranAyahs" :key="ayah.number">
+      <div class="rounded-3xl border border-slate-800 bg-slate-950/70 p-5 shadow-lg group hover:border-slate-700 transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-[10px] font-black uppercase tracking-widest" x-text="'Ayah ' + ayah.numberInSurah"></span>
+        </div>
+        <p class="arabic-text leading-[2.2] text-white text-right break-words selection:bg-emerald-500/40" :class="isLargeText ? 'text-4xl' : 'text-2xl'" x-text="ayah.text"></p>
+        <p class="mt-5 text-slate-300 leading-relaxed font-medium border-t border-slate-800/50 pt-5 selection:bg-emerald-500/40" :class="isLargeText ? 'text-xl' : 'text-sm'" x-show="showTranslation" x-text="ayah.translation"></p>
+      </div>
+    </template>
+  </div>
+</div>
